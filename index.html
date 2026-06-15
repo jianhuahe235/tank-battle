@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坦克大战 Tank Battle</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a2e;
+    color: #eee;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  h1 {
+    color: #f5d442;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0 #000;
+    letter-spacing: 2px;
+  }
+  #hud {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  #hud span { color: #4ecca3; }
+  #game-wrap {
+    position: relative;
+    border: 4px solid #16213e;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  }
+  canvas { display: block; background: #0f3460; }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.85);
+    text-align: center;
+  }
+  #overlay.hidden { display: none; }
+  #overlay h2 { font-size: 42px; margin-bottom: 16px; }
+  #overlay p { margin-bottom: 20px; font-size: 16px; line-height: 1.6; color: #ccc; }
+  button {
+    background: #4ecca3;
+    color: #0f3460;
+    border: none;
+    padding: 12px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+  }
+  button:hover { background: #45b393; transform: scale(1.05); }
+  #controls { margin-top: 12px; font-size: 13px; color: #888; }
+</style>
+</head>
+<body>
+  <h1>🎮 坦克大战 TANK BATTLE</h1>
+  <div id="hud">
+    <div>关卡 <span id="level">1</span></div>
+    <div>生命 <span id="lives">3</span></div>
+    <div>得分 <span id="score">0</span></div>
+    <div>敌军 <span id="enemies">0</span></div>
+  </div>
+  <div id="game-wrap">
+    <canvas id="game" width="600" height="600"></canvas>
+    <div id="overlay">
+      <h2 id="overlay-title">坦克大战</h2>
+      <p id="overlay-text">
+        方向键 / WASD 移动 &nbsp;·&nbsp; 空格键 开火<br>
+        消灭所有敌方坦克，保护你的基地（底部老鹰）
+      </p>
+      <button id="start-btn">开始游戏</button>
+    </div>
+  </div>
+  <div id="controls">↑↓←→ 或 WASD 移动 · 空格 开火 · 摧毁全部敌人过关 · 基地被毁则失败</div>
+
+  <script src="game.js"></script>
+</body>
+</html>
